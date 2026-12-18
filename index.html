@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcana Romántica · Los tres tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#121011;--paper:#f4ede1;--gold:#c8a45d;--gold2:#e2c98a}
+*{box-sizing:border-box}body{margin:0;background:#121011;background-image:radial-gradient(circle at 15% 15%,#c8a45d14,transparent 40%),radial-gradient(circle at 85% 80%,#6e24341f,transparent 45%);background-attachment:fixed;color:var(--paper);font-family:Inter,sans-serif}
+.display{font-family:Cinzel,serif}.serif{font-family:"Playfair Display",serif}.panel{background:linear-gradient(145deg,#1e1a1ced,#141213f5);border:1px solid #c8a45d47;box-shadow:0 20px 50px #0007,inset 0 1px #e2c98a1f}.divider{height:1px;background:linear-gradient(90deg,transparent,#c8a45d99,transparent)}
+.option{border:1px solid #c8a45d38;background:#181516cc;transition:.18s}.option:hover{border-color:#e2c98a;background:#262022}.option.selected{border-color:var(--gold2);background:linear-gradient(135deg,#c8a45d2e,#6e24343d)}
+.goldbtn{background:linear-gradient(135deg,#c8a45d,#9e7b3b);color:#121011;font-weight:600}.outline{border:1px solid #c8a45d70;color:var(--gold2);background:#c8a45d0d}.hidden{display:none!important}
+.smallcap{font:11px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.result-card{background:#12101180;border:1px solid #c8a45d2b;border-radius:14px;padding:18px}
+button:disabled{opacity:.35;cursor:not-allowed}
+@media print{body{background:#fff;color:#222}.panel,.result-card{background:#fff;color:#222;box-shadow:none;border:1px solid #bbb}.no-print,header,footer{display:none!important}}
+</style></head>
+<body>
+<header class="sticky top-0 z-20 border-b border-yellow-900/30 bg-black/80 backdrop-blur-md">
+<div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between"><button onclick="home()" class="text-left"><div class="display text-sm tracking-[.2em] text-yellow-200">✧ ARCANA ROMÁNTICA</div><div class="text-[10px] text-stone-400 tracking-widest">LOS CUATRO ARQUETIPOS · TESTS Y COMPATIBILIDAD</div></button><button class="outline rounded-full px-4 py-2 text-xs" onclick="home()">Inicio</button></div></header>
+<main class="max-w-5xl mx-auto px-4 py-9">
+<section id="home">
+<div class="text-center max-w-3xl mx-auto mb-10"><p class="smallcap mb-3">Oráculo simbólico de vínculos</p><h1 class="display text-3xl sm:text-5xl mb-4">Arcana Romántica</h1><p class="serif italic text-xl text-yellow-100 mb-5">Tres tests · Un sistema de arquetipos</p><div class="divider max-w-xs mx-auto mb-6"></div><p class="text-sm text-stone-300 leading-7">Identifica tu arquetipo, explora su expresión bondadosa u oscura y descubre qué arquetipo del género opuesto podría complementar mejor tus necesidades sentimentales.</p><p class="text-xs text-stone-500 mt-4">24 preguntas por test · análisis cualitativo · sin etiquetas rígidas</p></div>
+<div class="grid md:grid-cols-3 gap-4 mb-8">
+<article class="panel rounded-2xl p-6"><div class="text-3xl mb-3">⚔</div><p class="smallcap">Test I</p><h2 class="display text-lg my-3">Arquetipos masculinos</h2><p class="text-sm text-stone-300 leading-6 mb-5">Caballero, Samurái, Vaquero y Pirata. Identifica el dominante, el secundario y su polaridad.</p><button class="goldbtn rounded-full px-5 py-3 text-sm" onclick="start('male')">Comenzar →</button></article>
+<article class="panel rounded-2xl p-6"><div class="text-3xl mb-3">☾</div><p class="smallcap">Test II</p><h2 class="display text-lg my-3">Arquetipos femeninos</h2><p class="text-sm text-stone-300 leading-6 mb-5">Hada, Sirena, Bruja y Vampiro. Identifica el dominante, el secundario y su polaridad.</p><button class="goldbtn rounded-full px-5 py-3 text-sm" onclick="start('female')">Comenzar →</button></article>
+<article class="panel rounded-2xl p-6"><div class="text-3xl mb-3">♡</div><p class="smallcap">Test III</p><h2 class="display text-lg my-3">Compatibilidad sentimental</h2><p class="text-sm text-stone-300 leading-6 mb-5">Parte de tu arquetipo declarado y analiza atracción, complementariedad, conflictos y estabilidad.</p><button class="goldbtn rounded-full px-5 py-3 text-sm" onclick="start('compat')">Comenzar →</button></article>
+</div>
+<div class="panel rounded-2xl p-6 sm:p-8"><p class="smallcap mb-3">Panteón de arquetipos</p><div class="grid sm:grid-cols-2 gap-6">
+<div><h3 class="display text-lg mb-3">Masculinos</h3><div id="menList" class="space-y-2"></div></div>
+<div><h3 class="display text-lg mb-3">Femeninos</h3><div id="womenList" class="space-y-2"></div></div>
+</div></div>
+<div class="text-xs text-stone-500 leading-6 mt-6">Nota: este sistema es una herramienta simbólica de reflexión, no una prueba psicológica validada. Las polaridades describen patrones posibles, no identidades fijas ni diagnósticos.</div>
+</section>
+<section id="quiz" class="hidden max-w-3xl mx-auto">
+<div class="flex justify-between mb-3"><span id="quizTitle" class="smallcap"></span><span id="counter" class="text-xs text-stone-400"></span></div><div class="h-1.5 bg-stone-800 rounded-full overflow-hidden mb-7"><div id="bar" class="h-full bg-gradient-to-r from-yellow-700 to-yellow-200" style="width:0%"></div></div>
+<div class="panel rounded-2xl p-6 sm:p-9"><p id="dimension" class="serif italic text-sm text-yellow-200 mb-3"></p><h2 id="question" class="display text-xl sm:text-2xl leading-snug mb-7"></h2><div id="answers" class="space-y-3"></div><div class="flex justify-between gap-3 mt-8 pt-6 border-t border-yellow-900/30"><button class="outline rounded-full px-5 py-3 text-sm" onclick="move(-1)">← Anterior</button><button id="next" class="goldbtn rounded-full px-6 py-3 text-sm" onclick="move(1)" disabled>Siguiente →</button></div></div>
+</section>
+<section id="results" class="hidden max-w-4xl mx-auto"><div id="resultBody" class="space-y-5"></div><div class="no-print flex flex-wrap justify-center gap-3 mt-8"><button class="outline rounded-full px-5 py-3 text-sm" onclick="home()">Inicio</button><button class="outline rounded-full px-5 py-3 text-sm" onclick="restart()">Repetir test</button><button class="outline rounded-full px-5 py-3 text-sm" onclick="copyResult()">Copiar resultado</button><button class="goldbtn rounded-full px-5 py-3 text-sm" onclick="window.print()">Imprimir / PDF</button></div></section>
+</main><footer class="text-center text-xs text-stone-600 border-t border-yellow-900/20 py-6">Arcana Romántica · Libertad, vínculo y autoconocimiento.</footer>
+<script>
+const M={
+caballero:{n:"Caballero",d:"Mercenario",good:"Honor, protección, responsabilidad, lealtad, nobleza, justicia, generosidad y compromiso.",dark:"Oportunismo, manipulación, egoísmo, ambición desmedida, instrumentalización de otros y falta de principios."},
+samurai:{n:"Samurái",d:"Ronin",good:"Disciplina, honor, autocontrol, sabiduría, fortaleza, perseverancia, serenidad y sentido del deber.",dark:"Orgullo, aislamiento, rigidez, desapego, desprecio por los vínculos y autonomía llevada al extremo."},
+vaquero:{n:"Vaquero",d:"Forajido",good:"Libertad, autenticidad, valentía, sencillez, independencia, lealtad, protección y conexión con lo esencial.",dark:"Irresponsabilidad, impulsividad, desconfianza, egoísmo, rebeldía destructiva y rechazo de compromisos."},
+pirata:{n:"Pirata",d:"Corsario",good:"Libertad, carisma, aventura, audacia, pasión, espontaneidad, adaptabilidad y camaradería.",dark:"Manipulación, oportunismo, ambición desmedida, irresponsabilidad y utilización de los demás."}};
+const F={
+hada:{n:"Hada",d:"Pixie",good:"Alegría, dulzura, creatividad, espontaneidad, generosidad, ilusión y entusiasmo.",dark:"Inmadurez, capricho, superficialidad, inconstancia y búsqueda constante de atención."},
+sirena:{n:"Sirena",d:"Mermaid",good:"Sensibilidad, romanticismo, intuición, profundidad emocional, empatía y conexión afectiva.",dark:"Dependencia emocional, celos, manipulación afectiva, idealización y posesividad."},
+bruja:{n:"Bruja",d:"Warlock",good:"Sabiduría, independencia, conocimiento, intuición, introspección, criterio y transformación personal.",dark:"Control, secretismo instrumental, superioridad, manipulación psicológica y desconfianza."},
+vampiro:{n:"Vampiro",d:"Súcubo",good:"Magnetismo, sensualidad, seguridad, ambición, determinación, presencia y capacidad de influencia.",dark:"Sed de validación, seducción instrumental, dominación, egoísmo y uso de la atracción para controlar."}};
+const keysM=Object.keys(M),keysF=Object.keys(F);
+const maleQs=[
+["¿Qué te motiva al comenzar un proyecto?",["Cumplir un propósito que considero correcto.","Dominar la tarea mediante preparación y constancia.","Tener libertad para hacerlo a mi manera.","La emoción, la novedad y las oportunidades."]],
+["¿Qué guía tus decisiones importantes?",["Mis principios y el efecto que tendrán en otros.","La reflexión, la disciplina y el deber.","Mi intuición y lo que considero mejor para mi camino.","La oportunidad y mi capacidad de adaptarme."]],
+["¿Qué papel sueles adoptar entre amigos?",["El que protege y procura que todos estén bien.","El que aporta calma, criterio y dirección.","El que aporta entusiasmo, diversión y nuevas experiencias.","El que anima a probar algo diferente."]],
+["¿Cómo afrontas una dificultad?",["Con responsabilidad y perseverancia.","Con estrategia, paciencia y autocontrol.","Con iniciativa, audacia e improvisación.","Buscando alternativas y aprovechando el momento."]],
+["¿Qué valoras más en una persona?",["Su lealtad y sentido de justicia.","Su disciplina y coherencia.","Su carisma y espontaneidad.","Su audacia y capacidad de disfrutar la vida."]],
+["¿Qué te satisface al alcanzar una meta?",["Saber que hice lo correcto y aporté algo valioso.","Haber superado una prueba con esfuerzo.","Disfrutar la recompensa y pensar en nuevos desafíos.","La experiencia y las posibilidades que se abren."]],
+["¿Cómo imaginas tu vida dentro de diez años?",["Con un propósito sólido y personas en quienes apoyarme.","Con dominio de mí mismo y objetivos cumplidos.","Independiente, con libertad para elegir mi destino.","Lleno de experiencias, movimiento y proyectos propios."]],
+["Cuando alguien te lleva la contraria, ¿qué haces?",["Escucho y defiendo mis principios con respeto.","Analizo sus argumentos antes de responder.","Disfruto el intercambio y procuro llevar la conversación a mi terreno.","Busco una salida ingeniosa o cambio el enfoque."]],
+["¿Qué reconocimiento te satisface más?",["Que confíen en mí y valoren mi integridad.","Que reconozcan mi capacidad y disciplina.","Que disfruten de mi compañía y reconozcan mi carisma.","Que admiren mi iniciativa y audacia."]],
+["¿Qué importancia tiene para ti la disciplina?",["Me ayuda a cumplir mis responsabilidades.","Es una base esencial para mejorar.","La utilizo cuando me acerca a mis objetivos.","Prefiero la flexibilidad si permite avanzar."]],
+["¿Cómo prefieres trabajar con otras personas?",["Con cooperación y responsabilidades claras.","Con objetivos definidos y compromiso compartido.","En un ambiente dinámico donde se compartan ideas y experiencias.","Con autonomía para explorar soluciones."]],
+["¿Qué te atrae de una aventura?",["La oportunidad de ayudar o proteger a alguien.","El reto de poner a prueba mis capacidades.","La emoción, la novedad y las experiencias que puedo conseguir.","La libertad de descubrir algo inesperado."]],
+["Cuando alguien cercano necesita ayuda, ¿cómo respondes?",["Me hago presente y asumo mi responsabilidad.","Ofrezco apoyo práctico y una perspectiva serena.","Procuro estar presente y hacerme responsable de apoyarlo.","Intento encontrar una solución creativa y útil."]],
+["¿Cómo reaccionas cuando tus planes fallan?",["Reviso mis responsabilidades y vuelvo a intentarlo.","Analizo el error y ajusto mi estrategia.","Busco una nueva oportunidad que me resulte estimulante.","Me adapto y sigo adelante sin quedarme atascado."]],
+["En una relación sentimental, ¿qué es más importante?",["Lealtad, protección y construir algo duradero.","Respeto, confianza y crecimiento compartido.","Lealtad, protección y construir algo duradero.","Pasión, complicidad y libertad compartida."]],
+["¿Cómo afrontas las críticas?",["Considero si me ayudan a actuar mejor.","Las analizo con calma, aunque sean difíciles.","Me interesa saber si la opinión puede aportarme algo.","Tomo lo útil y sigo mi propio criterio."]],
+["¿Qué liderazgo te representa?",["Proteger, servir y asumir responsabilidades.","Dar ejemplo y establecer estándares claros.","Dar autonomía y permitir que cada uno encuentre su camino.","Inspirar, improvisar y abrir posibilidades."]],
+["Cuando aparece una oportunidad inesperada, ¿qué haces?",["Valoro sus consecuencias antes de comprometerme.","Compruebo si encaja con mis objetivos.","Me entusiasma aprovecharla antes de que desaparezca.","Me adapto rápido si parece prometedora."]],
+["¿Qué situación te incomoda más?",["No poder cumplir con alguien que cuenta conmigo.","Actuar contra mis principios.","Sentir que no puedo decidir libremente.","Perder una oportunidad por exceso de cautela."]],
+["¿Cómo expresas tu afecto?",["Con protección, presencia y compromiso.","Con constancia, respeto y atención.","Mediante la pasión, los detalles y las experiencias compartidas.","Con humor, espontaneidad y planes nuevos."]],
+["Cuando tienes influencia, ¿qué valoras?",["Poder proteger y mejorar las cosas.","Poder actuar con responsabilidad y criterio.","La posibilidad de actuar sin depender de demasiadas personas.","La libertad de explorar y crear oportunidades."]],
+["¿Qué haces cuando algo deja de interesarte?",["Cumplo lo que prometí antes de cambiar de rumbo.","Termino lo importante aunque pierda atractivo.","Busco algo nuevo que vuelva a despertar mi entusiasmo.","Cambio de enfoque y exploro otra posibilidad."]],
+["¿Qué característica te define mejor?",["Mi lealtad y sentido de responsabilidad.","Mi disciplina y autocontrol.","Mi carisma y pasión por vivir.","Mi audacia y adaptabilidad."]],
+["¿Qué filosofía de vida te representa?",["Vivir con honor y cuidar de quienes confían en mí.","Dominarme, aprender y actuar con integridad.","Disfrutar la vida, conquistar mis sueños y aprovechar cada oportunidad.","Ser libre, atreverme y no dejar de explorar."]]];
+const femaleQs=[
+["¿Qué disfrutas más en tu tiempo libre?",["Crear, jugar, compartir y descubrir cosas nuevas.","Conectar con emociones, música o momentos especiales.","Aprender, explorar intereses y reflexionar.","Disfrutar experiencias estimulantes y expresar mi presencia."]],
+["¿Qué valoras al conocer a alguien?",["Su calidez y espontaneidad.","Su sensibilidad y capacidad de comprender.","Su inteligencia y criterio.","Su seguridad y personalidad."]],
+["Ante un cambio importante, ¿cómo reaccionas?",["Busco posibilidades positivas y me adapto con ilusión.","Escucho mi intuición y considero cómo me hace sentir.","Analizo opciones y encuentro un camino propio.","Lo afronto con determinación y ambición."]],
+["¿Qué ambiente prefieres?",["Acogedor, alegre y lleno de detalles.","Íntimo, romántico y emocionalmente agradable.","Tranquilo, natural o inspirador para reflexionar.","Elegante, estimulante y con personalidad."]],
+["¿Qué despierta más tu curiosidad?",["Imaginar, crear y descubrir formas de expresarme.","Comprender sentimientos e historias humanas.","Explorar psicología, conocimientos y motivaciones.","Descubrir tendencias, experiencias y formas de disfrutar."]],
+["Cuando alguien cercano atraviesa un momento difícil, ¿cómo actúas?",["Intento animarlo y recuperar su entusiasmo.","Comprendo sus sentimientos y ofrezco apoyo emocional.","Escucho, analizo y ofrezco una perspectiva útil.","Busco soluciones concretas y apoyo con determinación."]],
+["¿Cómo expresas tu personalidad?",["Creatividad, espontaneidad y alegría.","Emociones, sensibilidad y relaciones.","Ideas, conocimientos y pensamiento propio.","Estilo, presencia y seguridad."]],
+["¿Qué te satisface al alcanzar una meta?",["Compartir la alegría con quienes quiero.","Sentir que alcancé algo que deseaba profundamente.","Aprender y comprobar que tomé una buena decisión.","Demostrarme lo que soy capaz de conseguir."]],
+["¿Qué te interesa más en una conversación?",["Anécdotas, humor y espontaneidad.","Experiencias personales y emociones.","Ideas, conocimientos y reflexión.","Proyectos, aspiraciones y experiencias interesantes."]],
+["¿Qué significa para ti la independencia?",["Poder descubrir mi camino sin perder la ilusión.","Construir vínculos sin perder mi mundo emocional.","Pensar, aprender y decidir según mi criterio.","Construir mi vida y alcanzar mis objetivos."]],
+["¿Qué experiencias recuerdas con más cariño?",["Momentos de alegría y complicidad.","Emociones intensas y conexiones especiales.","Descubrimientos sobre mí o el mundo.","Momentos en que me sentí segura y logré algo importante."]],
+["Al tomar una decisión sentimental, ¿qué te influye más?",["La ilusión y las posibilidades de vivir algo bonito.","La conexión emocional y lo que siento.","La compatibilidad, madurez y conveniencia mutua.","La atracción, admiración y seguridad."]],
+["¿Qué reconocimiento te satisface?",["Compartir la alegría con personas importantes.","Sentir que valoran mi sensibilidad y cercanía.","Que reconozcan mis ideas y capacidades.","Que valoren mi personalidad y presencia."]],
+["¿Qué característica te representa?",["Energía, alegría y creatividad.","Sensibilidad y profundidad emocional.","Capacidad para comprender y reflexionar.","Seguridad, determinación y magnetismo."]],
+["¿Qué llama primero tu atención en alguien?",["Espontaneidad, humor y naturalidad.","Sensibilidad y capacidad de conexión.","Forma de pensar y profundidad de conversación.","Personalidad, seguridad y presencia."]],
+["Cuando algo no sale como esperabas, ¿qué haces?",["Busco otra posibilidad para disfrutar del proceso.","Me tomo tiempo para procesar lo que siento.","Intento entender qué ocurrió y qué puedo aprender.","Replanteo objetivos y busco una alternativa para avanzar."]],
+["¿Qué papel adoptas en un grupo?",["Aporto alegría y buen ambiente.","Escucho, comprendo y conecto a las personas.","Observo, aporto ideas y perspectivas.","Transmito seguridad, iniciativa y confianza."]],
+["¿Qué te gustaría que recordaran de ti?",["Mi alegría y los buenos momentos compartidos.","La conexión especial y los sentimientos compartidos.","Mis ideas y mi manera de entender la vida.","Mi presencia y determinación."]],
+["¿Cómo afrontas los desacuerdos?",["Busco puntos en común y un ambiente agradable.","Expreso lo que siento y busco comprensión mutua.","Comprendo perspectivas antes de decidir.","Defiendo mi postura con seguridad y busco soluciones."]],
+["¿Qué te gustaría desarrollar?",["Mi capacidad de disfrutar, crear y experimentar.","Mi mundo emocional y mis relaciones.","Mi conocimiento y crecimiento personal.","Mi confianza, proyectos y realización personal."]],
+["¿Qué pareja despierta más tu interés?",["Alguien alegre y espontáneo.","Alguien cariñoso y emocionalmente sensible.","Alguien inteligente, independiente y reflexivo.","Alguien seguro, apasionado y ambicioso."]],
+["¿Qué te motiva al comenzar una etapa?",["Descubrir experiencias y disfrutar el camino.","Crear vínculos y vivir experiencias significativas.","Crecer, aprender y comprender cosas nuevas.","Superarme y construir algo importante."]],
+["¿Qué es esencial para una relación saludable?",["Alegría, complicidad y disfrutar juntos.","Comunicación emocional, sensibilidad y reciprocidad.","Confianza, respeto y libertad individual.","Admiración, pasión y compromiso mutuo."]],
+["¿Qué filosofía de vida te representa?",["Conservar la ilusión y disfrutar cada experiencia.","Sentir profundamente, amar y construir conexiones auténticas.","Conocerme, aprender y descubrir mi camino.","Confiar en mí, perseguir mis ambiciones y disfrutar lo que conquisto."]]];
+const compatQs=[
+["¿Qué esperas principalmente de una relación?",["Estabilidad, compromiso y protección mutua.","Pasión, aventura y libertad para disfrutar juntos.","Comprensión emocional, sensibilidad y conexión profunda.","Admiración intelectual, independencia y crecimiento mutuo."]],
+["¿Qué característica te resulta más atractiva en una pareja?",["Lealtad y responsabilidad.","Espontaneidad, carisma y entusiasmo.","Sensibilidad y comprensión.","Seguridad, personalidad y determinación."]],
+["Cuando atraviesas una dificultad, ¿cómo te gustaría que reaccionara tu pareja?",["Que me escuche y comprenda emocionalmente.","Que me ayude a encontrar soluciones.","Que me transmita tranquilidad y seguridad.","Que me anime a recuperar la ilusión."]],
+["¿Qué grado de independencia consideras saludable?",["Bastante autonomía y espacios propios.","Compartir gran parte de nuestra vida y actividades.","Equilibrio entre independencia y cercanía.","Libertad con un compromiso claro."]],
+["¿Qué conexión consideras más importante?",["Emocional y romántica.","Admiración, respeto y confianza.","Atracción, pasión y complicidad.","Amistad, diversión y experiencias compartidas."]],
+["¿Cómo prefieres resolver desacuerdos?",["Conversar con calma hasta comprendernos.","Defender posiciones y llegar a acuerdos claros.","Darnos espacio y retomar el tema con tranquilidad.","Priorizar la comprensión emocional y evitar herirnos."]],
+["¿Qué te hace sentir verdaderamente querido?",["Palabras cariñosas, atención y cercanía.","Acciones, protección y responsabilidad.","Comprensión de mis emociones y necesidades.","Respeto por mi individualidad y mis proyectos."]],
+["¿Qué personalidad equilibraría mejor la tuya?",["Alguien tranquilo, paciente y comprensivo.","Alguien decidido, seguro y con iniciativa.","Alguien alegre, espontáneo y aventurero.","Alguien reflexivo, inteligente y emocionalmente maduro."]],
+["¿Qué importancia tiene la pasión?",["Es fundamental para mantener viva la conexión.","Importante, junto con la estabilidad.","Prefiero una conexión profunda que crezca con el tiempo.","Me gusta la intensidad si existe confianza."]],
+["Cuando tu pareja necesita espacio personal, ¿cómo reaccionas?",["Lo respeto y atiendo mis propios intereses.","Puedo sentir distancia, pero intento comprenderlo.","Me resulta natural porque también necesito independencia.","Prefiero hablarlo para asegurarme de que todo está bien."]],
+["¿Qué característica es menos negociable?",["Honestidad y fidelidad.","Madurez y responsabilidad.","Conexión emocional y empatía.","Atracción y admiración mutua."]],
+["¿Cómo te gustaría que fuera la convivencia?",["Tranquila, estable y organizada.","Dinámica, espontánea y llena de experiencias.","Afectuosa, cercana y emocionalmente enriquecedora.","Independiente y respetuosa de nuestros espacios."]],
+["¿Qué liderazgo te resulta más cómodo?",["Compartir decisiones de manera equilibrada.","Cada uno lidera según sus capacidades.","Que mi pareja tenga iniciativa cuando sea necesario.","Una dinámica flexible, sin roles rígidos."]],
+["¿Qué te genera confianza?",["Que sus acciones coincidan con sus palabras.","Que sea emocionalmente transparente.","Que mantenga independencia sin descuidar el compromiso.","Que demuestre constancia en momentos difíciles."]],
+["¿Qué aventura compartirías?",["Viajar y explorar lugares.","Construir proyectos y alcanzar metas.","Descubrir ideas, actividades y conocimientos.","Disfrutar momentos románticos y experiencias significativas."]],
+["Si la relación pierde intensidad, ¿qué haces?",["Recuperar la complicidad con nuevas experiencias.","Conversar y comprender qué sucede.","Recuperar cercanía y afecto cotidiano.","Evaluar si compartimos objetivos y expectativas."]],
+["¿Qué esperas cuando consigues un logro?",["Que se alegre sinceramente y lo celebre conmigo.","Que reconozca mi esfuerzo y capacidades.","Que comparta mi entusiasmo y disfrute el momento.","Que me apoye para seguir creciendo."]],
+["¿Qué importancia tiene la admiración mutua?",["Indispensable para el interés y el respeto.","Importante, pero el cariño está por encima.","Esencial para construir una relación entre iguales.","Complicidad sin idealizar a la otra persona."]],
+["¿Qué situación generaría mayor dificultad?",["Que no comprenda mis emociones.","Que limite mi libertad o independencia.","Que no exista compromiso ni estabilidad.","Que perdamos pasión y admiración."]],
+["¿Cómo te gustaría que expresara su afecto?",["Con palabras cariñosas, atención y cercanía.","Con acciones, protección y responsabilidad.","Con pasión, detalles y experiencias compartidas.","Respetando mi individualidad y acompañando mis proyectos."]],
+["¿Qué buscas a largo plazo?",["Construir una familia o proyecto estable.","Mantener una relación apasionada y llena de experiencias.","Una conexión emocional profunda y duradera.","Crecer juntos sin perder nuestra identidad."]],
+["¿Qué persona despierta tu interés inicialmente?",["Presencia fuerte y personalidad definida.","Sensibilidad, calidez y cercanía.","Misterio, inteligencia y profundidad.","Espontaneidad, diversión y energía."]],
+["Ante una opinión muy diferente, ¿qué prefieres?",["Debatir y aprender el uno del otro.","Encontrar un punto medio que respete a ambos.","Comprender las emociones antes de decidir.","Conservar cada uno su criterio sin convertirlo en conflicto."]]];
+let mode="male",idx=0,answers=[],gender="",own="",lastText="";
+const $=id=>document.getElementById(id);
+function home(){["home","quiz","results"].forEach(x=>$(x).classList.add("hidden"));$("home").classList.remove("hidden");window.scrollTo(0,0)}
+function start(m){mode=m;idx=0;answers=Array(m==="compat"?24:24).fill(null);gender="";own="";$("home").classList.add("hidden");$("results").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function restart(){start(mode)}
+function render(){
+ const title=mode==="male"?"Test masculino":mode==="female"?"Test femenino":"Test de compatibilidad";
+ $("quizTitle").textContent=title;$("counter").textContent=`${idx+1} / 24`;$("bar").style.width=((idx+1)/24*100)+"%";
+ let q,html="";
+ if(mode==="compat"&&idx===0){
+  $("dimension").textContent="Identificación inicial";$("question").textContent="1. ¿Cuál es tu género y cuál de los cuatro arquetipos consideras que representa mejor tu personalidad?";
+  const optsM=["Caballero","Samurái","Vaquero","Pirata"],optsF=["Hada","Sirena","Bruja","Vampiro"];
+  html=`<div class="mb-4"><label class="smallcap block mb-2">Género</label><select id="genderInput" onchange="setGender()"><option value="">Selecciona…</option><option value="hombre">Hombre</option><option value="mujer">Mujer</option></select></div><div><label class="smallcap block mb-2">Arquetipo declarado</label><select id="ownInput" onchange="setOwn()"><option value="">Primero selecciona género…</option></select></div>`;
+ }else{
+  const list=mode==="male"?maleQs:mode==="female"?femaleQs:compatQs;
+  const qi=mode==="compat"?idx-1:idx;q=list[qi];$("dimension").textContent=mode==="compat"?"Necesidades y preferencias sentimentales":mode==="male"?"Personalidad y estilo de vida":"Personalidad y estilo de vida";
+  $("question").textContent=(idx+1)+". "+q[0];
+  html=q[1].map((a,j)=>`<button class="option ${answers[idx]===j?"selected":""} rounded-xl p-4 text-left w-full text-sm leading-6" onclick="choose(${j})"><span class="text-yellow-200 mr-2">${"ABCD"[j]}.</span>${a}</button>`).join("");
+ }
+ $("answers").innerHTML=html;
+ if(mode==="compat"&&idx===0){if(gender)$("genderInput").value=gender;setIdentityUI()}
+ $("next").disabled=idx===0&&mode==="compat"?(!gender||!own):answers[idx]===null;
+ $("next").textContent=idx===23?"Ver resultado →":"Siguiente →";
+}
+function setIdentityUI(){const s=$("ownInput");if(!s)return;const arr=gender==="hombre"?["Caballero","Samurái","Vaquero","Pirata"]:gender==="mujer"?["Hada","Sirena","Bruja","Vampiro"]:[];s.innerHTML='<option value="">Selecciona…</option>'+arr.map(x=>`<option>${x}</option>`).join("");if(own)s.value=own}
+function setGender(){gender=$("genderInput").value;own="";setIdentityUI();$("next").disabled=!gender||!own}
+function setOwn(){own=$("ownInput").value;$("next").disabled=!gender||!own}
+function choose(v){answers[idx]=v;render()}
+function move(dir){if(dir<0){idx=Math.max(0,idx-1);render();return}if($("next").disabled)return;if(idx<23){idx++;render()}else analyze()}
+function scoreTraits(list,kind){const keys=kind==="male"?keysM:keysF,s=Object.fromEntries(keys.map(k=>[k,0]));list.forEach((a,i)=>{if(a!==null)s[keys[a]]++});return s}
+function polarity(kind,list){
+ // Señales distribuidas y no ligadas a una única respuesta: responsabilidad, reciprocidad, regulación, respeto y coherencia.
+ const goodIdx=kind==="male"?[0,1,4,6,9,12,14,18,19,22]:[1,2,5,9,11,13,17,18,20,22];
+ const darkIdx=kind==="male"?[7,13,15,17,20,21]:[2,7,8,12,15,17,18];
+ const g=goodIdx.filter(i=>[0,1].includes(list[i])).length;
+ const d=darkIdx.filter(i=>list[i]===3).length;
+ if(g>=7&&d<=1)return {label:"bondadosa",confidence:"tendencia clara"};
+ if(d>=4&&g<=4)return {label:"oscura",confidence:"señales que conviene explorar"};
+ return {label:"mixta / no concluyente",confidence:"requiere contexto y conducta real"};
+}
+function analyze(){
+ const list=mode==="compat"?answers.slice(1):answers;
+ if(mode==="compat")return analyzeCompat();
+ const kind=mode,sc=scoreTraits(list,kind),sorted=Object.entries(sc).sort((a,b)=>b[1]-a[1]),data=kind==="male"?M:F,pol=polarity(kind,list);
+ const dominant=sorted[0][0],secondary=sorted[1][0],d=data[dominant],s=data[secondary];
+ const label=pol.label==="bondadosa"?d.n:pol.label==="oscura"?d.d:d.n+" / "+d.d;
+ lastText=`Arcana Romántica · ${kind==="male"?"Test masculino":"Test femenino"}\nDominante: ${d.n}\nSecundario: ${s.n}\nPolaridad: ${pol.label}\nAfinidades: ${sorted.map(([k,v])=>data[k].n+": "+v+"/24").join("; ")}`;
+ result(`<p class="smallcap">Resultado del test</p><h2 class="display text-3xl mt-2">${d.n}</h2><p class="text-yellow-200 serif italic text-lg">${pol.label==="mixta / no concluyente"?"Polaridad mixta o no concluyente":label}</p>
+ <div class="grid sm:grid-cols-2 gap-4 mt-5"><div class="result-card"><p class="smallcap mb-2">Arquetipo dominante</p><h3 class="display text-xl">${d.n}</h3><p class="text-sm text-stone-300 mt-2">${d.good}</p></div><div class="result-card"><p class="smallcap mb-2">Segundo arquetipo</p><h3 class="display text-xl">${s.n}</h3><p class="text-sm text-stone-300 mt-2">${s.good}</p></div></div>
+ <div class="panel rounded-2xl p-6"><p class="smallcap mb-3">Polaridad cualitativa</p><h3 class="display text-xl">${pol.label}</h3><p class="text-sm text-stone-300 leading-7">La lectura considera patrones agrupados de responsabilidad, coherencia, reciprocidad, regulación emocional y respeto por los demás. Resultado: ${pol.confidence}. No se atribuye una polaridad fija a una respuesta aislada. ${pol.label==="oscura"?"Conviene explorar si algunas estrategias de autonomía, influencia o defensa personal están afectando la reciprocidad.":pol.label==="bondadosa"?"Las respuestas sugieren una orientación hacia la responsabilidad, el cuidado y la reciprocidad.": "Las respuestas no permiten distinguir con suficiente seguridad una expresión predominante. Es preferible mantener el resultado abierto antes que forzar una etiqueta."}</p><p class="text-sm text-stone-400 mt-3">Sombra asociada al arquetipo: ${d.dark}</p></div>
+ <div class="panel rounded-2xl p-6"><p class="smallcap mb-3">Afinidades orientativas</p>${sorted.map(([k,v])=>`<div class="mb-3"><div class="flex justify-between text-xs mb-1"><span>${data[k].n}</span><span>${v} elecciones</span></div><div class="h-2 bg-stone-800 rounded"><div class="h-2 bg-yellow-600 rounded" style="width:${v/24*100}%"></div></div></div>`).join("")}<p class="text-xs text-stone-500 mt-3">Estas frecuencias describen afinidad dentro del cuestionario, no porcentajes de personalidad.</p></div>
+ <div class="result-card"><p class="smallcap mb-2">Lectura integrada</p><p class="text-sm leading-7 text-stone-300">Tu perfil muestra una combinación de ${d.good.toLowerCase()} El segundo arquetipo (${s.n}) matiza esta tendencia con ${s.good.toLowerCase()} La polaridad se interpreta de manera independiente de la afinidad arquetípica.</p></div>`);
+}
+function analyzeCompat(){
+ const target=gender==="hombre"?F:M,keys=gender==="hombre"?keysF:keysM;
+ // Preference map for the 23 compatibility questions: options describe relationship needs, mapped across the four counterpart archetypes.
+ const mapFemale=[
+ ["sirena","hada","sirena","bruja"],["sirena","hada","sirena","vampiro"],["sirena","caballero","sirena","hada"].map(x=>x==="caballero"?"bruja":x),
+ ["hada","hada","sirena","vampiro"],["sirena","bruja","vampiro","hada"],["sirena","bruja","hada","sirena"],
+ ["sirena","hada","sirena","bruja"],["sirena","vampiro","hada","bruja"],["vampiro","caballero","sirena","hada"].map(x=>x==="caballero"?"bruja":x),
+ ["hada","sirena","bruja","vampiro"],["sirena","bruja","hada","vampiro"],["sirena","hada","sirena","vampiro"],
+ ["bruja","sirena","vampiro","hada"],["sirena","bruja","hada","sirena"],["pirata","caballero","bruja","sirena"].map(x=>x==="pirata"||x==="caballero"?"vampiro":x),
+ ["hada","bruja","sirena","vampiro"],["sirena","vampiro","hada","bruja"],["vampiro","sirena","hada","bruja"],
+ ["sirena","hada","bruja","vampiro"],["sirena","vampiro","hada","bruja"],["sirena","hada","bruja","vampiro"],
+ ["vampiro","sirena","bruja","hada"],["bruja","sirena","hada","vampiro"]];
+ const mapMale=[
+ ["caballero","vaquero","samurai","pirata"],["caballero","pirata","vaquero","samurai"],["samurai","caballero","vaquero","pirata"],
+ ["vaquero","pirata","samurai","caballero"],["samurai","caballero","pirata","vaquero"],["samurai","caballero","vaquero","pirata"],
+ ["caballero","samurai","vaquero","pirata"],["samurai","caballero","pirata","vaquero"],["pirata","caballero","samurai","vaquero"],
+ ["vaquero","samurai","caballero","pirata"],["caballero","samurai","vaquero","pirata"],["caballero","pirata","samurai","vaquero"],
+ ["samurai","caballero","vaquero","pirata"],["caballero","samurai","vaquero","pirata"],["pirata","caballero","vaquero","samurai"],
+ ["pirata","samurai","vaquero","caballero"],["samurai","caballero","vaquero","pirata"],["caballero","vaquero","samurai","pirata"],
+ ["samurai","vaquero","caballero","pirata"],["caballero","samurai","pirata","vaquero"],["caballero","pirata","samurai","vaquero"],
+ ["pirata","caballero","samurai","vaquero"],["samurai","caballero","vaquero","pirata"]];
+ const map=gender==="hombre"?mapFemale:mapMale;
+ const sc=Object.fromEntries(keys.map(k=>[k,0]));answers.slice(1).forEach((a,i)=>{if(a!==null)sc[map[i][a]]++});
+ const sorted=Object.entries(sc).sort((a,b)=>b[1]-a[1]),best=sorted[0][0],second=sorted[1][0],data=target[best],sec=target[second];
+ const bestPolar="bondadosa"; // Default recommendation; no response-level polarity shortcut.
+ const identity=gender==="hombre"?M[keysM.find(k=>M[k].n===own)]:F[keysF.find(k=>F[k].n===own)];
+ const profile=answers.slice(1),needsEmotional=[0,2,4,6,8,10,12,15,18,19].filter(i=>profile[i]===0||profile[i]===2||profile[i]===3).length;
+ const needSpace=[3,9,11,13,21,22].filter(i=>profile[i]===0||profile[i]===3).length;
+ const resultText=`Compatibilidad sentimental\nIdentidad: ${own}\nMejor arquetipo complementario: ${data.n} bondadosa\nSegunda alternativa: ${sec.n}\n`;
+ lastText=resultText;
+ result(`<p class="smallcap">Tu mapa de compatibilidad</p><h2 class="display text-3xl mt-2">${own} + ${data.n}</h2><p class="serif italic text-yellow-200 text-lg">Polaridad recomendada: ${data.n} bondadosa</p>
+ <div class="panel rounded-2xl p-6"><p class="smallcap mb-2">Por qué destaca esta combinación</p><h3 class="display text-xl">${data.n} bondadosa</h3><p class="text-sm text-stone-300 leading-7 mt-3">${data.good} El resultado representa la combinación que mejor responde a las preferencias expresadas, no una garantía de compatibilidad con una persona concreta.</p><p class="text-sm text-stone-400 mt-3">Tu arquetipo declarado es ${own}. Su esencia simbólica: ${identity.good}</p></div>
+ <div class="grid md:grid-cols-2 gap-4"><div class="result-card"><p class="smallcap mb-2">Atracción</p><p class="text-sm text-stone-300 leading-7">La atracción puede surgir de ${needsEmotional>=6?"la calidez, la conexión afectiva y la sensibilidad": "la personalidad, la admiración y las experiencias compartidas"}. La química inicial no equivale por sí sola a compatibilidad.</p></div><div class="result-card"><p class="smallcap mb-2">Complementariedad</p><p class="text-sm text-stone-300 leading-7">${data.n} puede aportar cualidades que responden a tus necesidades declaradas. La relación funciona mejor si hay reciprocidad, autonomía y acuerdos claros.</p></div><div class="result-card"><p class="smallcap mb-2">Conflictos potenciales</p><p class="text-sm text-stone-300 leading-7">Conviene cuidar el equilibrio entre cercanía y espacio personal, la comunicación durante desacuerdos y la coherencia entre palabras y actos. ${needSpace>=4?"Tus respuestas también muestran que el respeto por la autonomía será importante.":"La cercanía y el compromiso parecen tener un papel relevante en tus preferencias."}</p></div><div class="result-card"><p class="smallcap mb-2">Potencial a largo plazo</p><p class="text-sm text-stone-300 leading-7">Potencial favorable si ambas personas sostienen el compromiso con conductas consistentes, respeto, reparación de conflictos y proyectos compatibles. Ningún arquetipo garantiza una relación duradera.</p></div></div>
+ <div class="panel rounded-2xl p-6"><p class="smallcap mb-2">Segunda mejor combinación</p><h3 class="display text-xl">${sec.n} bondadosa</h3><p class="text-sm text-stone-300 mt-2">${sec.good}</p></div>
+ <div class="panel rounded-2xl p-6"><p class="smallcap mb-2">Sobre la polaridad</p><p class="text-sm text-stone-300 leading-7">Se recomienda explorar primero la expresión bondadosa de ${data.n}. Las respuestas de compatibilidad describen preferencias y necesidades; no bastan para diagnosticar la polaridad oscura de una pareja desconocida. Las versiones negativas son ${data.d} y pueden servir para reconocer patrones como ${data.dark.toLowerCase()}</p><p class="text-xs text-stone-500 mt-3">Para una lectura más completa de la polaridad personal, utiliza el Test I o II correspondiente.</p></div>
+ <div class="result-card"><p class="smallcap mb-2">Conclusión</p><p class="serif italic text-lg text-yellow-100 leading-8">La mejor compatibilidad no es una figura perfecta, sino una relación donde la atracción, el cuidado, la libertad y la responsabilidad puedan convivir.</p></div>`);
+}
+function result(content){$("quiz").classList.add("hidden");$("results").classList.remove("hidden");$("resultBody").innerHTML=content;window.scrollTo(0,0)}
+function copyResult(){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(lastText).catch(()=>{});else alert(lastText)}
+function setup(){ $("menList").innerHTML=Object.values(M).map(x=>`<div class="result-card"><b class="display">${x.n}</b><p class="text-xs text-stone-400 mt-1">Oscuro: ${x.d}</p><p class="text-xs text-stone-300 mt-1">${x.good}</p></div>`).join("");$("womenList").innerHTML=Object.values(F).map(x=>`<div class="result-card"><b class="display">${x.n}</b><p class="text-xs text-stone-400 mt-1">Oscuro: ${x.d}</p><p class="text-xs text-stone-300 mt-1">${x.good}</p></div>`).join("")}
+setup();
+</script></body></html>
